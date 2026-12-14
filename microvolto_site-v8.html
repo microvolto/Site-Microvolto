@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>microvolto — Laboratory of Creation</title>
+<style>
+  :root {
+    --bg: #0b0c0e;
+    --surface: #131519;
+    --surface-hover: #1a1d23;
+    --border: #242830;
+    --text-main: #f2f4f8;
+    --text-muted: #8e96a4;
+    --accent: #e0e6f0;
+    --accent-glow: rgba(224, 230, 240, 0.14);
+    --green: #38d399;
+    --amber: #f59e0b;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header & Mini Player */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11, 12, 14, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--text-main);
+    text-decoration: none;
+  }
+
+  .logo-tag {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    border-left: 1px solid var(--border);
+    padding-left: 12px;
+  }
+
+  /* Mini Player Bar right of logo */
+  .mini-player {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    flex: 1;
+    max-width: 520px;
+    min-width: 280px;
+  }
+
+  .mp-btn {
+    background: none;
+    border: none;
+    color: var(--text-main);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    transition: background 0.15s, color 0.15s;
+    font-size: 0.85rem;
+  }
+
+  .mp-btn:hover {
+    background: var(--surface-hover);
+  }
+
+  .mp-btn.play-main {
+    background: var(--text-main);
+    color: var(--bg);
+    font-weight: bold;
+  }
+
+  .mp-btn.play-main:hover {
+    background: #ffffff;
+  }
+
+  .mp-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mp-title {
+    font-size: 0.8rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-main);
+  }
+
+  .mp-timer {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .header-nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.86rem;
+    transition: color 0.15s;
+  }
+
+  .header-nav a:hover {
+    color: var(--text-main);
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .lang-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 4px 9px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .lang-btn.active {
+    background: var(--text-main);
+    color: var(--bg);
+  }
+
+  /* Container & Sections */
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  section {
+    padding: 64px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero {
+    padding: 76px 0 64px;
+  }
+
+  .eyebrow {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    max-width: 820px;
+    margin-bottom: 20px;
+  }
+
+  .hero-sub {
+    font-size: 1.06rem;
+    color: var(--text-muted);
+    max-width: 640px;
+    margin-bottom: 32px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.18s;
+    border: 1px solid var(--border);
+  }
+
+  .btn-primary {
+    background: var(--text-main);
+    color: var(--bg);
+    border-color: var(--text-main);
+  }
+
+  .btn-primary:hover {
+    background: #ffffff;
+  }
+
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--text-main);
+  }
+
+  .btn-secondary:hover {
+    background: var(--surface-hover);
+    border-color: #3a404c;
+  }
+
+  h2 {
+    font-size: 1.65rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+  }
+
+  .section-desc {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    margin-bottom: 32px;
+    max-width: 680px;
+  }
+
+  /* Divisions Grid */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 26px;
+    transition: border-color 0.2s;
+  }
+
+  .card:hover {
+    border-color: #373d48;
+  }
+
+  .card-num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .card h3 {
+    font-size: 1.18rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .card p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+
+  /* Music Laboratory & 15-slot Playlist */
+  .lab-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+  }
+
+  .lab-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .folder-hint {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+
+  .status-pill {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .status-pill.loaded {
+    color: var(--green);
+    border-color: rgba(56, 211, 153, 0.35);
+    background: rgba(56, 211, 153, 0.08);
+  }
+
+  .playlist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 12px;
+  }
+
+  .track-slot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+
+  .track-slot:hover {
+    background: var(--surface-hover);
+    border-color: #3a404c;
+  }
+
+  .track-slot.active {
+    border-color: var(--text-main);
+    background: #1c2028;
+    box-shadow: 0 0 0 1px var(--accent-glow);
+  }
+
+  .track-slot.empty-slot {
+    opacity: 0.58;
+  }
+
+  .track-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .track-index {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    width: 24px;
+    flex-shrink: 0;
+  }
+
+  .track-slot.active .track-index {
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  .track-meta {
+    min-width: 0;
+  }
+
+  .track-name {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .track-sub {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .track-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .badge-bpm {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+  }
+
+  .dot-state {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4b5563;
+  }
+
+  .dot-state.ready {
+    background: var(--green);
+  }
+
+  .dot-state.synth {
+    background: var(--amber);
+  }
+
+  /* Progress bar under playlist */
+  .player-bar-box {
+    margin-top: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+
+  .seek-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  input[type="range"] {
+    flex: 1;
+    accent-color: var(--text-main);
+    cursor: pointer;
+    height: 4px;
+    background: var(--border);
+    border-radius: 4px;
+  }
+
+  /* Contact */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .contact-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .contact-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .contact-val a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .contact-val a:hover {
+    text-decoration: underline;
+  }
+
+  footer {
+    padding: 32px 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 760px) {
+    .logo-tag, .header-nav {
+      display: none;
+    }
+    .mini-player {
+      max-width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand-wrap">
+      <a href="#" class="logo">microvolto</a>
+      <span class="logo-tag" data-i18n="tagline">Laboratory of Creation</span>
+    </div>
+
+    <!-- Mini Player in Header -->
+    <div class="mini-player" aria-label="Mini Audio Player">
+      <button class="mp-btn" id="mpPrev" title="Previous track">&#9664;&#9664;</button>
+      <button class="mp-btn play-main" id="mpPlay" title="Play / Pause">&#9654;</button>
+      <button class="mp-btn" id="mpNext" title="Next track">&#9654;&#9654;</button>
+      <div class="mp-info">
+        <span class="mp-title" id="mpTrackTitle">01. Золотые оковы</span>
+      </div>
+      <span class="mp-timer" id="mpTimer">00:00 / 00:00</span>
+      <button class="mp-btn" id="mpMute" title="Mute / Unmute">&#128266;</button>
+    </div>
+
+    <div class="header-nav">
+      <a href="#divisions" data-i18n="nav_divisions">Направления</a>
+      <a href="#music-lab" data-i18n="nav_music">Music Lab</a>
+      <a href="#contact" data-i18n="nav_contact">Контакты</a>
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="eyebrow" data-i18n="hero_eyebrow">MICROVOLTO // LABORATORY OF CREATION</div>
+    <h1 data-i18n="hero_title">Инженерная точность в звуке, маркетинге и развитии проектов.</h1>
+    <p class="hero-sub" data-i18n="hero_sub">
+      Создаём оригинальную музыку, выстраиваем системный маркетинг и решаем нестандартные задачи на стыке технологий и творчества.
+    </p>
+    <div class="hero-actions">
+      <a href="#music-lab" class="btn btn-primary" data-i18n="cta_listen">Открыть Music Laboratory</a>
+      <a href="#contact" class="btn btn-secondary" data-i18n="cta_contact">Связаться</a>
+    </div>
+  </section>
+
+  <!-- Divisions -->
+  <section id="divisions">
+    <h2 data-i18n="div_title">Направления деятельности</h2>
+    <p class="section-desc" data-i18n="div_desc">Три самостоятельных подразделения в единой архитектуре microvolto.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-num">01 / AUDIO &amp; PRODUCTION</div>
+        <h3>Music Laboratory</h3>
+        <p data-i18n="div_1">Авторские треки, саунд-дизайн, работа с вокалом, аранжировки и студийный мастеринг для артистов и брендов.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">02 / GROWTH &amp; STRATEGY</div>
+        <h3>Marketing Service</h3>
+        <p data-i18n="div_2">Упаковка продуктов, запуск рекламных кампаний, аналитика спроса и построение воронок привлечения.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">03 / VENTURES &amp; OPS</div>
+        <h3>Generalist Company</h3>
+        <p data-i18n="div_3">Комплексное ведение проектов, операционный консалтинг, запуск новых ниш и технологическая интеграция.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Music Laboratory -->
+  <section id="music-lab">
+    <h2>Music Laboratory</h2>
+    <p class="section-desc" data-i18n="lab_desc">
+      Стартовая сетка на 15 позиций. Выберите папку с аудиофайлами — система автоматически подхватит первые 15 треков и заполнит все слоты.
+    </p>
+
+    <div class="lab-toolbar">
+      <div class="lab-controls">
+        <button class="btn btn-primary" id="btnPickFolder" data-i18n="btn_folder">Выбрать папку с треками</button>
+        <button class="btn btn-secondary" id="btnPickFiles" data-i18n="btn_files">Выбрать файлы (до 15)</button>
+        <input type="file" id="folderInput" webkitdirectory directory multiple accept="audio/*" hidden>
+        <input type="file" id="filesInput" multiple accept="audio/*" hidden>
+      </div>
+      <div class="status-pill" id="sourceStatus" data-i18n="status_default">Режим: стартовый каталог (15 слотов)</div>
+    </div>
+
+    <!-- 15-slot Playlist Grid -->
+    <div class="playlist-grid" id="playlistGrid"></div>
+
+    <!-- Seek bar -->
+    <div class="player-bar-box">
+      <div class="seek-row">
+        <span class="mp-timer" id="barCurrent">00:00</span>
+        <input type="range" id="seekSlider" min="0" max="100" value="0" step="0.1">
+        <span class="mp-timer" id="barDuration">00:00</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" style="border-bottom: none;">
+    <h2 data-i18n="contact_title">Контакты</h2>
+    <p class="section-desc" data-i18n="contact_desc">Прямая связь по вопросам сотрудничества, продакшена и запуска проектов.</p>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="contact-label">Telegram</div>
+        <div class="contact-val"><a href="https://t.me/microvolto" target="_blank" rel="noopener">@microvolto</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Email</div>
+        <div class="contact-val"><a href="mailto:hello@microvolto.com">hello@microvolto.com</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label" data-i18n="loc_label">Локация</div>
+        <div class="contact-val" data-i18n="loc_val">Россия / Global Remote</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &copy; 2026 microvolto — Laboratory of Creation. All rights reserved.
+</footer>
+
+<audio id="audioEngine" preload="metadata"></audio>
+
+<script>
+  // Стартовый каталог из 15 позиций (первые 6 с оригинальными названиями, остальные 9 — резервные слоты под автозаполнение)
+  const INITIAL_SLOTS = [
+    { num: "01", title: "Золотые оковы", file: "zolotye_okovy.mp3", bpm: "96 BPM", url: null, isPlaceholder: false },
+    { num: "02", title: "Отец и дочь", file: "otec_i_doch.mp3", bpm: "84 BPM", url: null, isPlaceholder: false },
+    { num: "03", title: "Короли золотых берегов", file: "koroli.mp3", bpm: "94 BPM", url: null, isPlaceholder: false },
+    { num: "04", title: "Весна в груди", file: "vesna.wav", bpm: "98 BPM", url: null, isPlaceholder: false },
+    { num: "05", title: "Бомба танцпола", file: "bomba.mp3", bpm: "128 BPM", url: null, isPlaceholder: false },
+    { num: "06", title: "Питер на болоте", file: "piter.mp3", bpm: "92 BPM", url: null, isPlaceholder: false },
+    { num: "07", title: "Слот 07 — Ожидание трека", file: "track_07.mp3", bpm: "—", url: null, isPlaceholder: true },
+    { num: "08", title: "Слот 08 — Ожидание трека", file: "track_08.mp3", bpm: "—", url: null, isPlaceholder: true },
+    { num: "09", title: "Слот 09 — Ожидание трека", file: "track_09.mp3", bpm: "—", url: null, isPlaceholder: true },
+    { num: "10", title: "Слот 10 — Ожидание трека", file: "track_10.mp3", bpm: "—", url: null, isPlaceholder: true },
+    { num: "11", title: "Слот 11 — Ожидание трека", file: "track_11.mp3", bpm: "—", url: null, isPlaceholder: true },
+    { num: "12", title: "Слот 12 — Ожидание трека", file: "track_12.mp3", bpm: "—", url: null, isPlaceholder: true },
+    { num: "13", title: "Слот 13 — Ожидание трека", file: "track_13.mp3", bpm: "—", url: null, isPlaceholder: true },
+    { num: "14", title: "Слот 14 — Ожидание трека", file: "track_14.mp3", bpm: "—", url: null, isPlaceholder: true },
+    { num: "15", title: "Слот 15 — Ожидание трека", file: "track_15.mp3", bpm: "—", url: null, isPlaceholder: true }
+  ];
+
+  let tracks = JSON.parse(JSON.stringify(INITIAL_SLOTS));
+  let currentIndex = 0;
+  let isPlaying = false;
+  let isMuted = false;
+  let currentLang = "ru";
+
+  // WebAudio fallback synthesizer so tracks play pleasant preview tones even before user selects local files
+  let audioCtx = null;
+  let synthTimer = null;
+  let synthElapsed = 0;
+  const SYNTH_DURATION = 30;
+
+  const audio = document.getElementById("audioEngine");
+  const playlistGrid = document.getElementById("playlistGrid");
+  const mpPlay = document.getElementById("mpPlay");
+  const mpPrev = document.getElementById("mpPrev");
+  const mpNext = document.getElementById("mpNext");
+  const mpMute = document.getElementById("mpMute");
+  const mpTrackTitle = document.getElementById("mpTrackTitle");
+  const mpTimer = document.getElementById("mpTimer");
+  const barCurrent = document.getElementById("barCurrent");
+  const barDuration = document.getElementById("barDuration");
+  const seekSlider = document.getElementById("seekSlider");
+  const sourceStatus = document.getElementById("sourceStatus");
+
+  const I18N = {
+    ru: {
+      tagline: "Laboratory of Creation",
+      nav_divisions: "Направления",
+      nav_music: "Music Lab",
+      nav_contact: "Контакты",
+      hero_eyebrow: "MICROVOLTO // LABORATORY OF CREATION",
+      hero_title: "Инженерная точность в звуке, маркетинге и развитии проектов.",
+      hero_sub: "Создаём оригинальную музыку, выстраиваем системный маркетинг и решаем нестандартные задачи на стыке технологий и творчества.",
+      cta_listen: "Открыть Music Laboratory",
+      cta_contact: "Связаться",
+      div_title: "Направления деятельности",
+      div_desc: "Три самостоятельных подразделения в единой архитектуре microvolto.",
+      div_1: "Авторские треки, саунд-дизайн, работа с вокалом, аранжировки и студийный мастеринг для артистов и брендов.",
+      div_2: "Упаковка продуктов, запуск рекламных кампаний, аналитика спроса и построение воронок привлечения.",
+      div_3: "Комплексное ведение проектов, операционный консалтинг, запуск новых ниш и технологическая интеграция.",
+      lab_desc: "Стартовая сетка на 15 позиций. Выберите папку с аудиофайлами — система автоматически подхватит первые 15 треков и заполнит все слоты.",
+      btn_folder: "Выбрать папку с треками",
+      btn_files: "Выбрать файлы (до 15)",
+      status_default: "Режим: стартовый каталог (15 слотов)",
+      contact_title: "Контакты",
+      contact_desc: "Прямая связь по вопросам сотрудничества, продакшена и запуска проектов.",
+      loc_label: "Локация",
+      loc_val: "Россия / Global Remote"
+    },
+    en: {
+      tagline: "Laboratory of Creation",
+      nav_divisions: "Divisions",
+      nav_music: "Music Lab",
+      nav_contact: "Contact",
+      hero_eyebrow: "MICROVOLTO // LABORATORY OF CREATION",
+      hero_title: "Engineering precision in sound, marketing, and venture development.",
+      hero_sub: "We produce original music, build systematic marketing engines, and solve complex challenges across technology and art.",
+      cta_listen: "Open Music Laboratory",
+      cta_contact: "Get in Touch",
+      div_title: "Core Divisions",
+      div_desc: "Three autonomous units united under the microvolto architecture.",
+      div_1: "Original tracks, sound design, vocal production, arrangements, and studio mastering for artists and brands.",
+      div_2: "Product positioning, performance campaigns, demand analytics, and customer acquisition funnels.",
+      div_3: "End-to-end project execution, operational consulting, new market launches, and tech integration.",
+      lab_desc: "15-slot starter grid. Select your audio directory — the player automatically loads the first 15 tracks into the grid.",
+      btn_folder: "Select Track Folder",
+      btn_files: "Select Audio Files (up to 15)",
+      status_default: "Mode: Starter Catalog (15 slots)",
+      contact_title: "Contact",
+      contact_desc: "Direct communication for collaborations, audio production, and project launches.",
+      loc_label: "Location",
+      loc_val: "Russia / Global Remote"
+    }
+  };
+
+  function formatTime(sec) {
+    if (!isFinite(sec) || sec < 0) return "00:00";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+
+  function updateTimers(cur, dur) {
+    const cStr = formatTime(cur);
+    const dStr = formatTime(dur);
+    mpTimer.textContent = `${cStr} / ${dStr}`;
+    barCurrent.textContent = cStr;
+    barDuration.textContent = dStr;
+    if (dur > 0) {
+      seekSlider.value = ((cur / dur) * 100).toFixed(2);
+    } else {
+      seekSlider.value = 0;
+    }
+  }
+
+  function renderPlaylist() {
+    playlistGrid.innerHTML = "";
+    tracks.forEach((tr, idx) => {
+      const slot = document.createElement("div");
+      slot.className = "track-slot" +
+        (idx === currentIndex ? " active" : "") +
+        (tr.isPlaceholder ? " empty-slot" : "");
+
+      const dotClass = tr.url ? "ready" : (tr.isPlaceholder ? "" : "synth");
+      const subText = tr.url ? tr.file : (tr.isPlaceholder ? (currentLang === "ru" ? "Пустой слот" : "Empty slot") : `${tr.file} (preview)`);
+
+      slot.innerHTML = `
+        <div class="track-left">
+          <span class="track-index">${tr.num}</span>
+          <div class="track-meta">
+            <div class="track-name">${escapeHtml(tr.title)}</div>
+            <div class="track-sub">${escapeHtml(subText)}</div>
+          </div>
+        </div>
+        <div class="track-right">
+          <span class="badge-bpm">${escapeHtml(tr.bpm)}</span>
+          <span class="dot-state ${dotClass}" title="${tr.url ? 'Local file loaded' : 'Preview / Slot'}"></span>
+        </div>
+      `;
+
+      slot.addEventListener("click", () => {
+        selectTrack(idx, true);
+      });
+
+      playlistGrid.appendChild(slot);
+    });
+
+    const activeTrack = tracks[currentIndex];
+    if (activeTrack) {
+      mpTrackTitle.textContent = `${activeTrack.num}. ${activeTrack.title}`;
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function stopSynth() {
+    if (synthTimer) {
+      clearInterval(synthTimer);
+      synthTimer = null;
+    }
+  }
+
+  function playSynthTone(index) {
+    if (isMuted) return;
+    try {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const freqs = [220, 246.94, 261.63, 293.66, 329.63, 349.23, 392.00];
+      osc.type = "triangle";
+      osc.frequency.value = freqs[index % freqs.length];
+      gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.36);
+    } catch (e) {}
+  }
+
+  function startSynthPreview() {
+    stopSynth();
+    playSynthTone(currentIndex);
+    synthTimer = setInterval(() => {
+      if (!isPlaying) return;
+      synthElapsed += 0.5;
+      if (synthElapsed >= SYNTH_DURATION) {
+        synthElapsed = 0;
+        nextTrack();
+        return;
+      }
+      updateTimers(synthElapsed, SYNTH_DURATION);
+    }, 500);
+  }
+
+  function selectTrack(index, autoPlay = false) {
+    currentIndex = index;
+    const tr = tracks[currentIndex];
+    stopSynth();
+    audio.pause();
+    synthElapsed = 0;
+
+    if (tr.url) {
+      audio.src = tr.url;
+      audio.muted = isMuted;
+      if (autoPlay) {
+        audio.play().then(() => {
+          isPlaying = true;
+          updatePlayButton();
+        }).catch(() => {
+          isPlaying = false;
+          updatePlayButton();
+        });
+      } else {
+        isPlaying = false;
+        updatePlayButton();
+        updateTimers(0, 0);
+      }
+    } else {
+      audio.removeAttribute("src");
+      if (autoPlay) {
+        isPlaying = true;
+        updatePlayButton();
+        updateTimers(0, SYNTH_DURATION);
+        startSynthPreview();
+      } else {
+        isPlaying = false;
+        updatePlayButton();
+        updateTimers(0, SYNTH_DURATION);
+      }
+    }
+
+    renderPlaylist();
+  }
+
+  function togglePlay() {
+    const tr = tracks[currentIndex];
+    if (isPlaying) {
+      isPlaying = false;
+      audio.pause();
+      stopSynth();
+      updatePlayButton();
+    } else {
+      isPlaying = true;
+      updatePlayButton();
+      if (tr.url) {
+        audio.play().catch(() => {
+          isPlaying = false;
+          updatePlayButton();
+        });
+      } else {
+        startSynthPreview();
+      }
+    }
+  }
+
+  function prevTrack() {
+    const prev = (currentIndex - 1 + tracks.length) % tracks.length;
+    selectTrack(prev, true);
+  }
+
+  function nextTrack() {
+    const next = (currentIndex + 1) % tracks.length;
+    selectTrack(next, true);
+  }
+
+  function toggleMute() {
+    isMuted = !isMuted;
+    audio.muted = isMuted;
+    mpMute.innerHTML = isMuted ? "&#128263;" : "&#128266;";
+  }
+
+  function updatePlayButton() {
+    mpPlay.innerHTML = isPlaying ? "&#10074;&#10074;" : "&#9654;";
+  }
+
+  // Handle folder or multi-file selection: automatically capture first 15 audio files
+  function handleAudioSelection(fileList) {
+    const audioFiles = Array.from(fileList)
+      .filter(f => f.type.startsWith("audio/") || /\.(mp3|wav|ogg|flac|m4a|aac)$/i.test(f.name))
+      .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }))
+      .slice(0, 15);
+
+    if (audioFiles.length === 0) {
+      alert(currentLang === "ru" ? "Аудиофайлы в выбранной директории не найдены." : "No audio files found in the selected directory.");
+      return;
+    }
+
+    // Revoke previous object URLs
+    tracks.forEach(t => {
+      if (t.url) URL.revokeObjectURL(t.url);
+    });
+
+    const updated = [];
+    for (let i = 0; i < 15; i++) {
+      const numStr = String(i + 1).padStart(2, "0");
+      if (i < audioFiles.length) {
+        const file = audioFiles[i];
+        const cleanName = file.name.replace(/\.[^/.]+$/, "");
+        updated.push({
+          num: numStr,
+          title: cleanName,
+          file: file.name,
+          bpm: "LOCAL",
+          url: URL.createObjectURL(file),
+          isPlaceholder: false
+        });
+      } else {
+        updated.push({
+          num: numStr,
+          title: currentLang === "ru" ? `Слот ${numStr} — Ожидание трека` : `Slot ${numStr} — Empty`,
+          file: `track_${numStr}.mp3`,
+          bpm: "—",
+          url: null,
+          isPlaceholder: true
+        });
+      }
+    }
+
+    tracks = updated;
+    sourceStatus.classList.add("loaded");
+    sourceStatus.textContent = currentLang === "ru"
+      ? `Загружено треков: ${audioFiles.length} из 15`
+      : `Loaded tracks: ${audioFiles.length} of 15`;
+
+    selectTrack(0, true);
+  }
+
+  // Audio events
+  audio.addEventListener("timeupdate", () => {
+    if (tracks[currentIndex] && tracks[currentIndex].url) {
+      updateTimers(audio.currentTime, audio.duration || 0);
+    }
+  });
+
+  audio.addEventListener("loadedmetadata", () => {
+    if (tracks[currentIndex] && tracks[currentIndex].url) {
+      updateTimers(audio.currentTime, audio.duration || 0);
+    }
+  });
+
+  audio.addEventListener("ended", () => {
+    nextTrack();
+  });
+
+  seekSlider.addEventListener("input", () => {
+    const pct = parseFloat(seekSlider.value) / 100;
+    const tr = tracks[currentIndex];
+    if (tr.url && isFinite(audio.duration)) {
+      audio.currentTime = pct * audio.duration;
+    } else {
+      synthElapsed = pct * SYNTH_DURATION;
+      updateTimers(synthElapsed, SYNTH_DURATION);
+    }
+  });
+
+  // Controls binding
+  mpPlay.addEventListener("click", togglePlay);
+  mpPrev.addEventListener("click", prevTrack);
+  mpNext.addEventListener("click", nextTrack);
+  mpMute.addEventListener("click", toggleMute);
+
+  document.getElementById("btnPickFolder").addEventListener("click", () => {
+    document.getElementById("folderInput").click();
+  });
+
+  document.getElementById("btnPickFiles").addEventListener("click", () => {
+    document.getElementById("filesInput").click();
+  });
+
+  document.getElementById("folderInput").addEventListener("change", (e) => {
+    handleAudioSelection(e.target.files);
+  });
+
+  document.getElementById("filesInput").addEventListener("change", (e) => {
+    handleAudioSelection(e.target.files);
+  });
+
+  // Language switcher
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentLang = btn.dataset.lang;
+      document.documentElement.lang = currentLang;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (I18N[currentLang][key]) {
+          el.textContent = I18N[currentLang][key];
+        }
+      });
+
+      renderPlaylist();
+    });
+  });
+
+  // Init
+  renderPlaylist();
+  updateTimers(0, SYNTH_DURATION);
+</script>
+</body>
+</html>
