@@ -672,22 +672,22 @@
 <script>
   // Стартовый каталог из 15 позиций (первые 6 с оригинальными названиями, остальные 9 — резервные слоты под автозаполнение)
   const INITIAL_SLOTS = [
-    { num: "01", title: "Золотые оковы", file: "zolotye_okovy.mp3", bpm: "96 BPM", url: null, isPlaceholder: false },
-    { num: "02", title: "Отец и дочь", file: "otec_i_doch.mp3", bpm: "84 BPM", url: null, isPlaceholder: false },
-    { num: "03", title: "Короли золотых берегов", file: "koroli.mp3", bpm: "94 BPM", url: null, isPlaceholder: false },
-    { num: "04", title: "Весна в груди", file: "vesna.wav", bpm: "98 BPM", url: null, isPlaceholder: false },
-    { num: "05", title: "Бомба танцпола", file: "bomba.mp3", bpm: "128 BPM", url: null, isPlaceholder: false },
-    { num: "06", title: "Питер на болоте", file: "piter.mp3", bpm: "92 BPM", url: null, isPlaceholder: false },
-    { num: "07", title: "Слот 07 — Ожидание трека", file: "track_07.mp3", bpm: "—", url: null, isPlaceholder: true },
-    { num: "08", title: "Слот 08 — Ожидание трека", file: "track_08.mp3", bpm: "—", url: null, isPlaceholder: true },
-    { num: "09", title: "Слот 09 — Ожидание трека", file: "track_09.mp3", bpm: "—", url: null, isPlaceholder: true },
-    { num: "10", title: "Слот 10 — Ожидание трека", file: "track_10.mp3", bpm: "—", url: null, isPlaceholder: true },
-    { num: "11", title: "Слот 11 — Ожидание трека", file: "track_11.mp3", bpm: "—", url: null, isPlaceholder: true },
-    { num: "12", title: "Слот 12 — Ожидание трека", file: "track_12.mp3", bpm: "—", url: null, isPlaceholder: true },
-    { num: "13", title: "Слот 13 — Ожидание трека", file: "track_13.mp3", bpm: "—", url: null, isPlaceholder: true },
-    { num: "14", title: "Слот 14 — Ожидание трека", file: "track_14.mp3", bpm: "—", url: null, isPlaceholder: true },
-    { num: "15", title: "Слот 15 — Ожидание трека", file: "track_15.mp3", bpm: "—", url: null, isPlaceholder: true }
-  ];
+    { "1.zolotye_okovy.mp3"
+"2.otec_i_doch.mp3"
+"3.koroli.mp3"
+"4.vesna.mp3"
+"5.bomba.mp3"
+"6.piter.mp3"
+"7.adskaya zemlya.mp3"
+"8vspominayu.mp3"
+"9.na rassvete.mp3"
+"10.na rassvetejazz.mp3"
+"11.ogon vnevremrnnyh prostranstv.mp3"
+"12.ozon razluki.mp3"
+"13.osoznay.mp3"
+"14.priznanie.mp3"
+"15.pyatyi element.mp3"
+
 
   let tracks = JSON.parse(JSON.stringify(INITIAL_SLOTS));
   let currentIndex = 0;
